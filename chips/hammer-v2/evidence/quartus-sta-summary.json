@@ -1,0 +1,36 @@
+{
+  "chip": "HAMMER-V2",
+  "generation": "Gen-2 (v3.0)",
+  "gate": "quartus_sta",
+  "status": "passed",
+  "device": "10AX115N3F40E2SG",
+  "toolchain": "Quartus Prime Standard 17.1.0 Build 590",
+  "integration_scope": "Full PCIe Gen3x8 + DDR4-2133 Platform Shell (4-Corner Post-Fit STA)",
+  "clock_domains": {
+    "core_100mhz": {
+      "fmax_mhz": 106.95,
+      "wns_ns": 0.65,
+      "whs_ns": 0.012,
+      "target_period_ns": 10.0
+    },
+    "pcie_gen3x8_250mhz": {
+      "fmax_mhz": 270.93,
+      "wns_ns": 0.309,
+      "whs_ns": 0.013,
+      "target_period_ns": 4.0
+    },
+    "ddr4_2133_266mhz": {
+      "fmax_mhz": 291.89,
+      "wns_ns": 0.326,
+      "whs_ns": 0.009,
+      "target_period_ns": 3.752
+    }
+  },
+  "whole_shell_utilization": {
+    "alm": "56,831 / 427,200 ( 13 % )",
+    "dsp_blocks": "1 / 1,518 ( < 1 % )",
+    "m20k_ram_blocks": "248 / 2,713 ( 9 % )",
+    "registers": "114605"
+  },
+  "programmed_image_sha256": "2906326e47b7387d288151715f65d4549e37394e97f9226f10231ea03a48ce3b"
+}

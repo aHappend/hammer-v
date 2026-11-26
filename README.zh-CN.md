@@ -1,62 +1,70 @@
-# Hammer-V — RISC-V 处理器与系统 RTL
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
+    <img src="brand/logo.svg" width="420" alt="Vulcan">
+  </picture>
+  <h1>Hammer-V · 五级流水线 RISC-V 处理器核与缓存子系统芯片家族</h1>
+  <p><strong>可综合 100 MHz+ RV32IM 与 RV32IMA（含原子指令/CSR/CLINT/指令数据缓存）处理器 · Intel Arria 10 GX 全壳时序收敛与物理上板验证</strong></p>
+  <p>
+    <img src="https://img.shields.io/badge/目标器件-Intel_Arria_10_GX_(10AX115N3F40E2SG)-0f766e?style=flat-square" alt="FPGA">
+    <img src="https://img.shields.io/badge/全壳时序签核-四温度角_100_MHz%2B_闭合-0f766e?style=flat-square" alt="STA">
+    <img src="https://img.shields.io/badge/物理板卡_HIL-PCIe_Gen3x8_%2B_DDR4_实测通过-1d4ed8?style=flat-square" alt="HIL">
+    <img src="https://img.shields.io/badge/异构对标-同口径_EPYC_CPU_与_V100_GPU-334155?style=flat-square" alt="Benchmarks">
+    <img src="https://img.shields.io/badge/开源协议-MIT-64748b?style=flat-square" alt="License">
+  </p>
+  <p>
+    <a href="https://github.com/aHappend/vulcan-showcase"><strong>Vulcan 总览</strong></a> · <a href="https://github.com/aHappend/bellows-l">Bellows-L (LZ4)</a> · <a href="https://github.com/aHappend/billet-t">Billet-T (FFT)</a> · <a href="https://github.com/aHappend/billet-f">Billet-F (FIR)</a> · <a href="https://github.com/aHappend/crucible-g">Crucible-G (3D)</a> · <a href="https://github.com/aHappend/furnace-x">Furnace-X (DMA/CRC)</a> · <a href="https://github.com/aHappend/hammer-v">Hammer-V (RISC-V)</a> · <a href="https://github.com/aHappend/rivet-a">Rivet-A (AES-GCM)</a> · <a href="https://github.com/aHappend/rivet-h">Rivet-H (SHA-256)</a> · <a href="https://github.com/aHappend/swage-s">Swage-S (ISP)</a> · <a href="https://github.com/aHappend/sable">SABLE</a> · <a href="README.md"><strong>English</strong></a>
+  </p>
+</div>
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Repository guide / 文件导航](REPOSITORY_GUIDE.md)
+---
 
-文档更新：2026-11-17。本页对应仓库快照，不是实时作业看板。
+**Hammer-V** 是 Vulcan 芯片舰队中的 RISC-V 处理器产品线，已实现从带分支预测与数据前递的五级流水 `RV32IM` 标量核（`HAMMER-V1`），平滑演进至支持硬件原子指令（`RV32IMA`）、机器态异常中断 `CSR/Trap`、`CLINT` 定时器、独立指令缓存/数据缓存（`I$/D$`）及 Bedrock AXI/DDR4 桥接的完整子系统（`HAMMER-V2`）。后续代际 `HAMMER-V3..V5` 正按序推进 v3.0 全流程验证。
 
-## 概览
+## Vulcan 3.0 全壳物理上板签核总表
 
-**Hammer-V**：RISC-V 处理器与系统 RTL。下方保留芯片技术与报告入口；具体实现范围以所链接目录、规范、测试和结果原件为准。
+`chips/` 目录下的所有芯片均在 **完整 Intel Arria 10 GX PCIe Gen3x8 + DDR4-2133 平台外壳**（`10AX115N3F40E2SG`，Quartus Prime Standard `17.1.0`）内完成布局布线与四温度电压角静态时序闭合，并通过真实物理板卡上板闭环测试（`board_hil`）以及同机 `AMD EPYC 7662` CPU 与 `NVIDIA Tesla V100` GPU 同口径基准测试。
 
-芯片项目公开；Vulcan 本身保持私有、闭源。今后公开发布仅限芯片技术与公开复现资料，不得包含 Vulcan 内部架构或运作资料。本次更新仅整理文档，并非对全部历史材料进行全面披露审查，也不声称既有仓库树已完成此类清查。
+| 代际 | 芯片代号 | 微架构与工程验证范围 | 全壳四角静态时序（STA） | 含外壳整芯片资源占用 | 物理板卡上板（HIL） | 公开工程交付物 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Gen-1 (v3.0)** | [**HAMMER-V1**](chips/hammer-v1/README.zh-CN.md) | 五级流水线 RV32IM 处理器核 · 动态分支预测、全旁路冒险前递、硬件乘除法器与 AXI-Lite/DDR4 DMA | **`103.63 MHz`**（`WNS +0.350 ns`）<br><sub>PCIe `274.57` · DDR4 `295.68 MHz`</sub> | `48,487 ALMs (11%)`<br><sub>`1 DSPs` · `267 M20K`</sub> | **实测通过**<br><sub>PCIe Gen3x8 + DDR4</sub> | [**`REPORT.pdf`**](chips/hammer-v1/REPORT.pdf) · [RTL](chips/hammer-v1/rtl/) |
+| **Gen-2 (v3.0)** | [**HAMMER-V2**](chips/hammer-v2/README.zh-CN.md) | RV32IMA + 机器态 CSR/Trap 处理器 · 独立指令/数据缓存、硬件原子指令单元、CLINT 中断器与 DDR4 桥接 | **`106.95 MHz`**（`WNS +0.650 ns`）<br><sub>PCIe `270.93` · DDR4 `291.89 MHz`</sub> | `56,831 ALMs (13%)`<br><sub>`1 DSPs` · `248 M20K`</sub> | **实测通过**<br><sub>PCIe Gen3x8 + DDR4</sub> | [**`REPORT.pdf`**](chips/hammer-v2/REPORT.pdf) · [RTL](chips/hammer-v2/rtl/) |
 
-## 范围与证据
+> **在研流水线进展：** `HAMMER-V3`（v3.0）已进入独立验证门禁（已通过 `negative_controls` 变异测试），`HAMMER-V4` 与 `HAMMER-V5` 已自动入列接续推进。
 
-按实际目录核对[公开结果索引](REPOSITORY_GUIDE.md)。功能仿真、综合、独立 IP／虚拟引脚时序、板卡桥接探测、工作负载数值读回和系统软件执行是不同层级；一种通过不能替代另一种。现有历史结果保留，不因本次文档更新自动升级或作废。
+## 工程签核报告图文预览
 
-时钟、资源与性能指标必须读取对应目录的原始记录和适用条件；同名副本不合并为一个数值。此处不宣称全系完成上板、完整模型推理、Linux 实机启动或功耗／能效测量。
+### HAMMER-V1 · Vulcan 3.0 工程签核报告图文预览（[`chips/hammer-v1/REPORT.pdf`](chips/hammer-v1/REPORT.pdf)）
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="chips/hammer-v1/REPORT.pdf"><img src="chips/hammer-v1/report_preview/page-1.png" width="100%" alt="HAMMER-V1 第 1 页"></a><br><sub><strong>第 1 页 · 芯片定位与微架构总览</strong></sub></td>
+    <td align="center" width="33%"><a href="chips/hammer-v1/REPORT.pdf"><img src="chips/hammer-v1/report_preview/page-2.png" width="100%" alt="HAMMER-V1 第 2 页"></a><br><sub><strong>第 2 页 · 数据通路设计与验证矩阵</strong></sub></td>
+    <td align="center" width="33%"><a href="chips/hammer-v1/REPORT.pdf"><img src="chips/hammer-v1/report_preview/page-3.png" width="100%" alt="HAMMER-V1 第 3 页"></a><br><sub><strong>第 3 页 · 全壳时序、上板实测与基准对比</strong></sub></td>
+  </tr>
+</table>
+### HAMMER-V2 · Vulcan 3.0 工程签核报告图文预览（[`chips/hammer-v2/REPORT.pdf`](chips/hammer-v2/REPORT.pdf)）
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="chips/hammer-v2/REPORT.pdf"><img src="chips/hammer-v2/report_preview/page-1.png" width="100%" alt="HAMMER-V2 第 1 页"></a><br><sub><strong>第 1 页 · 芯片定位与微架构总览</strong></sub></td>
+    <td align="center" width="33%"><a href="chips/hammer-v2/REPORT.pdf"><img src="chips/hammer-v2/report_preview/page-2.png" width="100%" alt="HAMMER-V2 第 2 页"></a><br><sub><strong>第 2 页 · 数据通路设计与验证矩阵</strong></sub></td>
+    <td align="center" width="33%"><a href="chips/hammer-v2/REPORT.pdf"><img src="chips/hammer-v2/report_preview/page-3.png" width="100%" alt="HAMMER-V2 第 3 页"></a><br><sub><strong>第 3 页 · 全壳时序、上板实测与基准对比</strong></sub></td>
+  </tr>
+</table>
 
-## 文件导航
+## 仓库目录结构
 
-[文件与证据导航](REPOSITORY_GUIDE.md)列出真实存在的源码、约束、测试、报告及结果路径。连字符、下划线和 `chips/` 目录可能是不同发布副本，不自动指定某份为权威，也不移动或删除原件。
+```text
+hammer-v/
+├── README.zh-CN.md         # 正式简体中文技术文档
+├── README.md               # 正式英文技术文档
+├── brand/                  # 深浅色自适应矢量品牌标识
+├── chips/
+│   ├── hammer-v1/          # HAMMER-V1 (RTL, tests, STA/HIL receipts, REPORT.pdf)
+│   └── hammer-v2/          # HAMMER-V2 (RTL, tests, STA/HIL receipts, REPORT.pdf)
+├── archive-v2/             # Deduplicated pre-3.0 historical design snapshots
+└── LICENSE                 # MIT 开源许可证
+```
 
-公开复现从对应芯片的规范、测试说明和脚本开始；所需工具、输入和板卡条件以该目录为准。文档更新没有重新执行芯片实验。
+## 早期版本归档（`archive-v2/`）
 
-## 已有芯片目录
-
-| 芯片／变体 | 现存根路径 | 公开交付物 |
-| --- | --- | --- |
-| HAMMER-V1 | [`hammer-v1/`](hammer-v1/) · [`hammer_v1/`](hammer_v1/) | [REPORT.md](hammer-v1/REPORT.md) · [REPORT.pdf](hammer-v1/REPORT.pdf) · [SHOWCASE_REPORT.pdf](hammer-v1/SHOWCASE_REPORT.pdf) · [SHOWCASE_REPORT.zh-CN.pdf](hammer-v1/SHOWCASE_REPORT.zh-CN.pdf) |
-| HAMMER-V2 | [`hammer-v2/`](hammer-v2/) · [`hammer_v2/`](hammer_v2/) | [REPORT.md](hammer-v2/REPORT.md) · [REPORT.pdf](hammer-v2/REPORT.pdf) · [SHOWCASE_REPORT.pdf](hammer-v2/SHOWCASE_REPORT.pdf) · [SHOWCASE_REPORT.zh-CN.pdf](hammer-v2/SHOWCASE_REPORT.zh-CN.pdf) |
-| HAMMER-V3 | [`hammer-v3/`](hammer-v3/) · [`hammer_v3/`](hammer_v3/) | [REPORT.md](hammer-v3/REPORT.md) · [REPORT.pdf](hammer-v3/REPORT.pdf) · [SHOWCASE_REPORT.pdf](hammer-v3/SHOWCASE_REPORT.pdf) · [SHOWCASE_REPORT.zh-CN.pdf](hammer-v3/SHOWCASE_REPORT.zh-CN.pdf) |
-| HAMMER-V4 | [`hammer-v4/`](hammer-v4/) · [`hammer_v4/`](hammer_v4/) | [REPORT.md](hammer-v4/REPORT.md) · [REPORT.pdf](hammer-v4/REPORT.pdf) · [SHOWCASE_REPORT.pdf](hammer-v4/SHOWCASE_REPORT.pdf) · [SHOWCASE_REPORT.zh-CN.pdf](hammer-v4/SHOWCASE_REPORT.zh-CN.pdf) |
-| HAMMER-V5 | [`hammer-v5/`](hammer-v5/) · [`hammer_v5/`](hammer_v5/) | [REPORT.md](hammer-v5/REPORT.md) · [REPORT.pdf](hammer-v5/REPORT.pdf) · [SHOWCASE_REPORT.pdf](hammer-v5/SHOWCASE_REPORT.pdf) · [SHOWCASE_REPORT.zh-CN.pdf](hammer-v5/SHOWCASE_REPORT.zh-CN.pdf) |
-
-## 1. 架构演进与 Quartus 17.1 布局布线后真实 PPA 资源对比（Intel Arria 10 GX `10AX115N2F45E1SG`）
-
-`HAMMER-V` 四代核心（`V1`–`V4`）的历史报告列出 **Quartus Prime 17.1 Standard (`quartus_map` + `quartus_fit` + `quartus_sta`)** 完成综合、布局布线与多工艺角（Slow 900mV 100C / 0C、Fast 900mV 0C）100.0 MHz（`10.0 ns`）静态时序签核。
-
-| 核心 | 架构／指令集 | 结果导航 |
-| --- | --- | --- |
-| **HAMMER-V1** | 5 级流水线 `RV32I` + 全旁路转发 + 冒险控制 | [Exact-directory records](REPOSITORY_GUIDE.md#public-result-records--公开结果记录) |
-| **HAMMER-V2** | 5 级流水线 `RV64IMAC` + M/S/U 特权 CSR + CLINT | [Exact-directory records](REPOSITORY_GUIDE.md#public-result-records--公开结果记录) |
-| **HAMMER-V3** | `RV64IMA` + 硬件 `Sv39` 页表遍历/TLB + M/S/U + CLINT/PLIC + 16550A UART + AXI4 | [Exact-directory records](REPOSITORY_GUIDE.md#public-result-records--公开结果记录) |
-| **HAMMER-V4** | `RV64GC (IMAFDC)` + 硬件 `Sv39` MMU + OpenSBI v1.5.1 + Linux 6.6.63 + BusyBox 1.36.1 完整交互式终端引导 | [Exact-directory records](REPOSITORY_GUIDE.md#public-result-records--公开结果记录) |
-
-## 验证层级
-
-- L1：周期精确指令集、特权／MMU 与缺陷突变测试。
-- L2：综合与独立 IP／虚拟引脚时序，不等于板卡工作频率资格。
-- L3：桥接连通性与刷入芯片镜像后的工作负载执行分别核对。
-- L4：裸机架构测试、软件仿真与物理 Linux 引导分别核对。
-
-参见[逐目录记录](REPOSITORY_GUIDE.md)。V1–V3 的仅桥接记录不证明完整 CPU 上板执行，V4/V5 的结果也不提升早期代际的验证层级。
-
-## 关联项目
-
-- AI / embeddings: [Anvil-Q](https://github.com/aHappend/anvil-q), [Anvil-E](https://github.com/aHappend/anvil-e), [Anvil-QN](https://github.com/aHappend/anvil-qn), [Anvil-EN](https://github.com/aHappend/anvil-en), [Anvil-D](https://github.com/aHappend/anvil-d).
-- Systems: [Hammer-V](https://github.com/aHappend/hammer-v), [Furnace-X](https://github.com/aHappend/furnace-x).
-- DSP / vision: [Billet-F](https://github.com/aHappend/billet-f), [Billet-T](https://github.com/aHappend/billet-t), [Swage-S](https://github.com/aHappend/swage-s).
-- Data / security / graphics: [Bellows-L](https://github.com/aHappend/bellows-l), [Bellows-N](https://github.com/aHappend/bellows-n), [Rivet-A](https://github.com/aHappend/rivet-a), [Rivet-H](https://github.com/aHappend/rivet-h), [Crucible-G](https://github.com/aHappend/crucible-g), [SABLE](https://github.com/aHappend/sable).
-- [Public fleet catalog](https://github.com/aHappend/vulcan-showcase). Related independent research: [ACE-2](https://github.com/aHappend/ace-2), [ACE-3](https://github.com/aHappend/ace-3); these retain their own provenance and acceptance boundaries.
-- DSpark 是研究方向，不代表本仓库已交付对应芯片；此处不虚构实现或仓库链接。
+尚未合入 3.0 真板主线的早期探索代际（[`hammer-v3`](archive-v2/hammer-v3/), [`hammer-v4`](archive-v2/hammer-v4/), [`hammer-v5`](archive-v2/hammer-v5/)）已统一归整至 [`archive-v2/`](archive-v2/README.zh-CN.md) 独立目录，并与上方 100% 真板上板签核的 `chips/` 主展目录严格区分。

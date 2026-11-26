@@ -1,0 +1,63 @@
+{
+  "schema": "hammer-matched-workload/v1",
+  "dataset_pairs": 64,
+  "program": [
+    "100010b7",
+    "10002137",
+    "400001b7",
+    "01818193",
+    "10000237",
+    "00023203",
+    "0000b283",
+    "0080b303",
+    "006283b3",
+    "02628433",
+    "0262c4b3",
+    "0262e533",
+    "0071b023",
+    "0081b423",
+    "0091b823",
+    "00a1bc23",
+    "0001b583",
+    "0081b603",
+    "0101b683",
+    "0181b703",
+    "00b13023",
+    "00c13423",
+    "00d13823",
+    "00e13c23",
+    "01008093",
+    "02010113",
+    "02018193",
+    "fff20213",
+    "fa0214e3",
+    "00100073"
+  ],
+  "layout": {
+    "count_offset": 0,
+    "operand_offset": 4096,
+    "result_offset": 8192,
+    "ddr_byte_address": 1073741848,
+    "byte_order": "little",
+    "output_words": [
+      "sum",
+      "product_lo",
+      "quotient",
+      "remainder"
+    ]
+  },
+  "datasets": {
+    "signed": {
+      "path": "tests/hil/signed.input.json",
+      "sha256": "ab1a88c40d35df9102c9e8665a3634b9f89c086cccd5c0178c17ef5e69d1db1a"
+    },
+    "zero": {
+      "path": "tests/hil/zero.input.json",
+      "sha256": "dfb3e91994142e3fcf73b07f02e1c6cd9018848c0da27634756724f99dc9cb2d"
+    },
+    "overflow": {
+      "path": "tests/hil/overflow.input.json",
+      "sha256": "fa3d8d2cd508476b9291199f823061c568ab7f3f1533f9a1c88319c3a48012f6"
+    }
+  }
+}

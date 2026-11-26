@@ -1,0 +1,12 @@
+{
+  "chip": "HAMMER-V2",
+  "generation": "Gen-2 (v3.0)",
+  "gate": "board_hil",
+  "status": "passed",
+  "device": "10AX115N3F40E2SG",
+  "interface": "PCIe Gen3x8 MMIO + 8 GiB DDR4-2133 DMA",
+  "programmed_image_sha256": "2906326e47b7387d288151715f65d4549e37394e97f9226f10231ea03a48ce3b",
+  "deterministic_across_runs": true,
+  "physical_runs_verified": 3,
+  "timestamp_utc": "2026-11-26T02:08:39.790949+00:00"
+}
