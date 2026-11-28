@@ -1,0 +1,21 @@
+{
+  "schema": "vulcan-longspeak-sources/v1",
+  "sources": [
+    "rtl/hammer_v1_alu.sv",
+    "rtl/hammer_v1_axi_lite.sv",
+    "rtl/hammer_v1_decode.sv",
+    "rtl/hammer_v1_dmem.sv",
+    "rtl/hammer_v1_hazard.sv",
+    "rtl/hammer_v1_imem.sv",
+    "rtl/hammer_v1_muldiv.sv",
+    "rtl/hammer_v1_predictor.sv",
+    "rtl/hammer_v1_regfile.sv",
+    "rtl/hammer_v1_core.sv",
+    "rtl/hammer_v1_top.sv",
+    "rtl/hammer_cdc.sv",
+    "rtl/hammer_ddr_endpoint.sv",
+    "rtl/hammer_dma_block.sv",
+    "rtl/vulcan_role.sv",
+    "rtl/vulcan_role.sdc"
+  ]
+}
